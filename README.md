@@ -1,2 +1,2 @@
 # integrations
-How to integrate to movingobect.co: documentatin and coed examples.
+How to integrate to movingobect.co: documentation and code examples.
