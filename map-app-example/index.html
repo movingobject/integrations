@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MovingObject Map Example</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="wrapper">
+      <header>
+        <h1>MovingObject Map Example</h1>
+        <p>
+          Connect with your Supabase project URL and API key to fetch a random
+          location from <code>v03.device_message_akor</code> and display it on a
+          Leaflet map.
+        </p>
+      </header>
+
+      <form id="connection-form">
+        <label>
+          Supabase URL
+          <input
+            id="supabase-url"
+            name="supabase-url"
+            type="url"
+            placeholder="https://your-project.supabase.co"
+            autocomplete="url"
+            required
+          />
+        </label>
+        <label>
+          API Key / Token
+          <input
+            id="supabase-key"
+            name="supabase-key"
+            type="password"
+            placeholder="public anon key"
+            autocomplete="off"
+            required
+          />
+        </label>
+        <div class="actions">
+          <button type="submit">Connect</button>
+          <button id="fetch-location" type="button" disabled>
+            Fetch random location
+          </button>
+        </div>
+      </form>
+
+      <section>
+        <div id="map" role="region" aria-label="Location map"></div>
+      </section>
+
+      <pre id="status" class="status" aria-live="polite"></pre>
+    </main>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"
+    ></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
