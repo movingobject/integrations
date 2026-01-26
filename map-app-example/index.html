@@ -13,11 +13,22 @@
   <body>
     <main class="wrapper">
       <header>
-        <h1>MovingObject Map Example</h1>
+        <img
+          class="logo"
+          src="https://movingobject.co/img/logo-inline.png"
+          alt="MovingObject"
+          loading="eager"
+        />
+        <h1>Data integration example</h1>
         <p>
-          Connect with your Supabase project URL and API key to fetch a random
-          location from <code>v03.device_message_akor</code> and display it on a
-          Leaflet map.
+          Connect with your <strong>User API key</strong> to fetch locations or trajectories
+          from <code>v03.device_message_[data_container]</code> and display it on a Leaflet map.
+        </p>
+        <p>
+          <small>
+            Note: the <strong>publishable key</strong> is the public project key (not secret). Your
+            <strong>user API key</strong> is exchanged for a short-lived JWT via an edge function in this app.
+          </small>
         </p>
       </header>
 
@@ -28,26 +39,57 @@
             id="supabase-url"
             name="supabase-url"
             type="url"
-            placeholder="https://your-project.supabase.co"
+            value="https://agmbbrqrgdlbywpwbjrl.supabase.co"
+            placeholder="https://xxxx.supabase.co"
             autocomplete="url"
             required
           />
         </label>
+
         <label>
-          API Key / Token
+          Supabase publishable key
           <input
             id="supabase-key"
             name="supabase-key"
-            type="password"
-            placeholder="public anon key"
+            type="text"
+            value="sb_publishable_pHbfauHcAIh8DjKUKRos4Q_W7W5BWKj"
+            placeholder="sb_publishable_pHbfauHcAIh8DjKUKRos4Q_W7W5BWKj"
             autocomplete="off"
             required
           />
         </label>
+
+        <label>
+          User API key
+          <input
+            id="api-key"
+            name="api-key"
+            type="text"
+            placeholder="Your long-lived API key"
+            autocomplete="off"
+            required
+          />
+        </label>
+
+        <label>
+          Data container
+          <input
+            id="data-container"
+            name="data-container"
+            type="text"
+            placeholder=""
+            autocomplete="off"
+            required
+          />
+        </label>
+
         <div class="actions">
           <button type="submit">Connect</button>
           <button id="fetch-location" type="button" disabled>
-            Fetch random location
+            Fetch last location
+          </button>
+          <button id="fetch-messages" type="button" disabled>
+            Show last 1000 messages
           </button>
         </div>
       </form>
@@ -59,10 +101,9 @@
       <pre id="status" class="status" aria-live="polite"></pre>
     </main>
 
-    <script
-      src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"
-    ></script>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-    <script src="./app.js"></script>
-  </body>
+    <script src="./auth-init.js"></script>
+    <script src="./data.js"></script>
+</body>
 </html>

@@ -11,7 +11,7 @@ example for movingobject.co.
   saved in local storage for convenience; the key is not stored).
 - Validates the connection before enabling map interaction.
 - Uses Supabase range queries to pick a random row with both latitude and longitude.
-- Renders the location on a Leaflet map using OpenStreetMap tiles.
+- Renders the location on a Leaflet map using OpenStreetMap tiles.0
 
 ## Running the example
 

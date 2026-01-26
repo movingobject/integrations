@@ -24,6 +24,16 @@ h1 {
   font-size: clamp(1.5rem, 3vw, 2.25rem);
 }
 
+header {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.logo {
+  width: min(220px, 60%);
+  height: auto;
+}
+
 form {
   display: grid;
   gap: 0.75rem;
