@@ -1,4 +1,4 @@
-# MovingObject partner integrations
+# movingobject.co integration
 
 Three supported integration levels for [movingobject.co](https://movingobject.co). Supabase supplies identity and guarded persisted reads; Centrifugo supplies live trace-signal notifications.
 
@@ -9,6 +9,16 @@ Three supported integration levels for [movingobject.co](https://movingobject.co
 | Viewport-backed map selection | [trace-map-example](trace-map-example/readme.md) | Existing viewport definitions/item histories plus independent telemetry authorization |
 
 These are additive capabilities, not an automatic privilege ladder. Raw-only access does not grant trace history; trace access does not grant raw messages. Viewport visibility alone does not grant private telemetry. See [access levels and trade-offs](docs/access-levels.md).
+
+## Documentation
+
+- [Data model](docs/data-model.md) — moving objects, devices, containers, traces, typed signals, samples and viewports.
+- [Access levels and trade-offs](docs/access-levels.md) — choosing raw, signal-first or viewport-backed integration.
+- [API and onboarding](docs/api.md) — authentication, discovery, history, pagination and realtime contracts.
+- [Validation and acceptance](docs/validation.md) — local checks, deployment status and partner acceptance checklist.
+- [Security and privacy](security.md) — permissions, credential handling and data exposure.
+
+The example-specific setup guides are linked in the integration table above.
 
 ## Run
 
