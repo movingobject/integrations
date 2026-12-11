@@ -1,109 +1,44 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>MovingObject Map Example</title>
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"
-    />
-    <link rel="stylesheet" href="./style.css" />
-  </head>
-  <body>
-    <main class="wrapper">
-      <header>
-        <img
-          class="logo"
-          src="https://movingobject.co/img/logo-inline.png"
-          alt="MovingObject"
-          loading="eager"
-        />
-        <h1>Data integration example</h1>
-        <p>
-          Connect with your <strong>User API key</strong> to fetch locations or trajectories
-          from <code>v03.device_message_[data_container]</code> and display it on a Leaflet map.
-        </p>
-        <p>
-          <small>
-            Note: the <strong>publishable key</strong> is the public project key (not secret). Your
-            <strong>user API key</strong> is exchanged for a short-lived JWT via an edge function in this app.
-          </small>
-        </p>
-      </header>
-
-      <form id="connection-form">
-        <label>
-          Supabase URL
-          <input
-            id="supabase-url"
-            name="supabase-url"
-            type="url"
-            value="https://agmbbrqrgdlbywpwbjrl.supabase.co"
-            placeholder="https://xxxx.supabase.co"
-            autocomplete="url"
-            required
-          />
-        </label>
-
-        <label>
-          Supabase publishable key
-          <input
-            id="supabase-key"
-            name="supabase-key"
-            type="text"
-            value="sb_publishable_pHbfauHcAIh8DjKUKRos4Q_W7W5BWKj"
-            placeholder="sb_publishable_pHbfauHcAIh8DjKUKRos4Q_W7W5BWKj"
-            autocomplete="off"
-            required
-          />
-        </label>
-
-        <label>
-          User API key
-          <input
-            id="api-key"
-            name="api-key"
-            type="text"
-            placeholder="Your long-lived API key"
-            autocomplete="off"
-            required
-          />
-        </label>
-
-        <label>
-          Data container
-          <input
-            id="data-container"
-            name="data-container"
-            type="text"
-            placeholder=""
-            autocomplete="off"
-            required
-          />
-        </label>
-
-        <div class="actions">
-          <button type="submit">Connect</button>
-          <button id="fetch-location" type="button" disabled>
-            Fetch last location
-          </button>
-          <button id="fetch-messages" type="button" disabled>
-            Show last 1000 messages
-          </button>
-        </div>
-      </form>
-
-      <section>
-        <div id="map" role="region" aria-label="Location map"></div>
-      </section>
-
-      <pre id="status" class="status" aria-live="polite"></pre>
-    </main>
-
-    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-    <script src="./auth-init.js"></script>
-    <script src="./data.js"></script>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>MovingObject raw device integration</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="../map-app-example/style.css">
+</head>
+<body>
+<main class="wrapper">
+  <header>
+    <h1>Raw device data</h1>
+    <p>Query parsed raw device messages—including event, GPS and battery fields—from the RLS-protected v03.device_message parent table. Optionally inspect all authorized raw columns.</p>
+    <p>Use a dedicated least-privilege partner account. Never enter service-role keys.
+       Credentials stay in memory; reload or Disconnect clears them. <a href="../security.md">Security notes</a></p>
+  </header>
+  <form id="connection-form">
+    <label>Supabase URL <input name="supabase-url" type="url" placeholder="https://PROJECT.supabase.co" required></label>
+    <label>Supabase publishable / anon key <input name="supabase-key" autocomplete="off" spellcheck="false" required></label>
+    <label>User API token <input id="api-key" name="api-key" type="password" autocomplete="off" required></label>
+    <label>Data container <input name="data-container" pattern="[a-z0-9._-]+" required></label>
+    <label>Device ID (optional filter) <input name="device-id" placeholder="Exact device identifier" autocomplete="off"></label>
+    <label><span><input name="all-columns" type="checkbox"> Include all raw columns (packets, IP addresses, commands and event data)</span></label>
+    <p>All-column mode can return sensitive technical and personal data. Use it only with operator-approved raw access. These client-side options do not grant or limit backend permissions.</p>
+    <div class="actions">
+      <button type="submit">Connect</button>
+      <button id="disconnect" type="button">Disconnect</button>
+      <button id="fetch-location" type="button" disabled>Newest GPS sample</button>
+      <button id="fetch-messages" type="button" disabled>Last 1000 raw messages</button>
+    </div>
+  </form>
+  <div id="map" role="region" aria-label="Location map"></div>
+  <pre id="status" class="status" aria-live="polite">Not connected.</pre>
+  <details>
+    <summary>Fetched raw messages (may contain sensitive data)</summary>
+    <pre id="raw-messages" class="status" aria-label="Raw device messages"></pre>
+  </details>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script type="module" src="./auth-init.js"></script>
 </body>
 </html>

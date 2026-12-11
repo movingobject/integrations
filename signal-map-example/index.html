@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>MovingObject trace-signal integration</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="../map-app-example/style.css">
+</head>
+<body>
+<main class="wrapper">
+  <header>
+    <h1>Trace signals — no viewport required</h1>
+    <p>Discover authorized location/device-state signals and load their samples directly. No viewport names, grouping or display settings are fetched.</p>
+    <p>Use a dedicated partner principal and public project key, never a service key. <a href="./readme.md">Setup</a> · <a href="../security.md">Security</a></p>
+  </header>
+  <form id="connection-form">
+    <label>Supabase URL <input name="supabase-url" type="url" placeholder="https://PROJECT.supabase.co" required></label>
+    <label>Supabase publishable / anon key <input name="supabase-key" autocomplete="off" spellcheck="false" required></label>
+    <label>User API token (optional for public signals)<input id="api-key" name="api-key" type="password" autocomplete="off"></label>
+    <label>Moving-object ID (optional discovery filter)<input name="mo-id" type="number" min="1" step="1"></label>
+    <label>From (ISO timestamp with timezone)<input name="time-from" placeholder="2026-01-01T00:00:00Z" required></label>
+    <label>To, exclusive (ISO timestamp with timezone)<input name="time-to" placeholder="2026-01-02T00:00:00Z" required></label>
+    <label><span><input name="follow-live" type="checkbox"> Follow live: move this time window forward on each refresh</span></label>
+    <label>Centrifugo WebSocket URL (optional)<input name="realtime-url" type="url" placeholder="wss://realtime.movingobject.co/connection/websocket"></label>
+    <label><span><input name="enable-realtime" type="checkbox"> Enable realtime for server-approved whole-feed access</span></label>
+    <div class="actions"><button type="submit">Connect</button><button id="disconnect" type="button">Disconnect</button></div>
+  </form>
+  <label>Readable signal <select id="signals" disabled><option>Connect first</option></select></label>
+  <p id="realtime-status" aria-live="polite">Realtime off.</p>
+  <div id="map" role="region" aria-label="Trace-signal map"></div>
+  <pre id="status" class="status" aria-live="polite">Not connected.</pre>
+  <pre id="signal-state" class="status" aria-label="Latest authorized signal sample"></pre>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

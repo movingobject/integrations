@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>MovingObject trace integration</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="../map-app-example/style.css">
+</head>
+<body>
+<main class="wrapper">
+  <header>
+    <h1>Viewport-backed map selection</h1>
+    <p>Build your own map using authorized trace histories and optional Centrifugo updates.</p>
+    <p>Use a dedicated least-privilege partner account. Never enter service-role keys.
+       Credentials stay in memory; reload or Disconnect clears them. <a href="../security.md">Security notes</a></p>
+  </header>
+  <form id="connection-form">
+    <label>Supabase URL <input name="supabase-url" type="url" placeholder="https://PROJECT.supabase.co" required></label>
+    <label>Supabase publishable / anon key <input name="supabase-key" autocomplete="off" spellcheck="false" required></label>
+    <label>User API token (optional for public data)<input id="api-key" name="api-key" type="password" autocomplete="off" ></label>
+    <label>Viewport URL path <input name="viewport" placeholder="partner-map" pattern="[a-z0-9]+(-[a-z0-9]+)*" required></label>
+    <label>Centrifugo WebSocket URL (optional)<input name="realtime-url" type="url" placeholder="wss://realtime.movingobject.co/connection/websocket"></label>
+    <label><span><input name="enable-realtime" type="checkbox"> Enable realtime (operator approval required)</span></label>
+    <p>Leave realtime off for restricted sample-time grants. It is not range-filtered by the current server.
+       Polling remains enabled. See the trace README before enabling.</p>
+    <div class="actions">
+      <button type="submit">Connect</button>
+      <button id="disconnect" type="button">Disconnect</button>
+      
+    </div>
+  </form>
+  <label>Readable live item <select id="items" disabled><option>Connect first</option></select></label>
+  <p id="realtime-status" aria-live="polite">Realtime off.</p>
+  <pre id="device-state" class="status" aria-label="Latest authorized device state"></pre>
+  <div id="map" role="region" aria-label="Location map"></div>
+  <pre id="status" class="status" aria-live="polite">Not connected.</pre>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

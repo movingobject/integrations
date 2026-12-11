@@ -1,0 +1,9 @@
+# Local experiments and partner configuration must never be published.
+/tmp/
+.env
+.env.*
+!.env.example
+*.local.*
+node_modules/
+coverage/
+*.log
