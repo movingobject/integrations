@@ -35,6 +35,6 @@ Obtain the project's Supabase URL, public publishable/anon key, and a dedicated 
 
 ## Backend deployment prerequisite
 
-The raw-permission separation and direct signal API require the new backend migrations and updated realtime authorization deployment. Existing installations may still have the old access behavior until the operator deploys them. The examples do not deploy, grant rights, publish data, or retry denied reads using stronger credentials.
+The movingobject.co backend upgrade was completed on 2026-12-13: separate raw permissions, guarded direct signal reads and server-revalidated realtime are active. Other installations still need the matching backend migrations/runtime. Existing raw consumers require explicit approved raw grants; signal or publication rights do not grant raw access. The examples do not deploy, grant rights, publish data, or retry denied reads using stronger credentials.
 
 Read [API/onboarding](docs/api.md), [validation/acceptance](docs/validation.md), and [security/privacy](security.md) before sharing or deploying.
